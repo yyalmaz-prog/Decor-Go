@@ -1,2785 +1,1165 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>DECOR GO - ديكور غو</title>
 
 <style>
+:root{
+  --gold:#d4a017;
+  --black:#111;
+  --green:#168b45;
+  --gray:#f5f5f5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--gray);
+  color:#222;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+header{
+  background:#111;
+  color:white;
+  text-align:center;
+  padding:22px 10px 17px;
+  border-bottom:4px solid var(--gold);
+}
+.logo{
+  font-size:34px;
+  font-weight:bold;
+  color:var(--gold);
+}
+.logo span{color:white}
+.subtitle{font-size:14px;color:#ddd;margin-top:8px}
+.slogan{font-size:14px;color:var(--gold);margin-top:10px}
+
+nav{
+  position:sticky;
+  top:0;
+  z-index:20;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:11px 7px;
+  background:#202020;
+  box-shadow:0 3px 10px #0002;
+}
+nav button{
+  background:transparent;
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:9px;
+  padding:12px 15px;
+  font-size:14px;
+  font-weight:bold;
+}
+nav button.active,
+nav button:hover{
+  background:var(--gold);
+  color:#111;
+}
+nav button.membership-tab{
+  background:var(--gold);
+  color:#111;
+  border:2px solid #f5d477;
 }
 
-body {
-    font-family: Arial, Tahoma, sans-serif;
-    background: #f5f5f5;
-    color: #222;
+main{
+  max-width:1150px;
+  margin:auto;
+  padding:18px 12px 45px;
+}
+.page{display:none;animation:show .2s ease}
+.page.active{display:block}
+@keyframes show{
+  from{opacity:.5;transform:translateY(4px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-/* =========================
-   الهيدر
-   ========================= */
+.section-title{
+  text-align:center;
+  font-size:24px;
+  margin:28px 0 20px;
+}
+.section-title:after{
+  content:"";
+  display:block;
+  width:65px;
+  height:3px;
+  background:var(--gold);
+  margin:10px auto;
+}
+.page-intro{
+  text-align:center;
+  color:#555;
+  line-height:2;
+  margin:-8px 0 22px;
+}
+.gold-btn{
+  background:var(--gold);
+  color:#111;
+  border:0;
+  padding:13px 20px;
+  border-radius:9px;
+  font-weight:bold;
+  font-size:15px;
+}
+.gold-btn:hover{filter:brightness(1.08)}
+.whatsapp-btn{
+  background:var(--green);
+  color:white;
+  border:0;
+  padding:13px 18px;
+  border-radius:9px;
+  font-size:15px;
+  font-weight:bold;
+}
+.whatsapp-btn:hover{background:#10733a}
 
-header {
-    background: #111;
-    color: white;
-    padding: 18px 20px;
-    text-align: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+/* الصفحة الرئيسية */
+.home-membership{
+  background:linear-gradient(135deg,#111,#292929);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:28px 18px;
+  text-align:center;
+  color:white;
+  box-shadow:0 5px 16px #0002;
+  margin-bottom:22px;
+}
+.home-membership .membership-icon{
+  color:var(--gold);
+  font-size:38px;
+}
+.home-membership h2{
+  color:var(--gold);
+  font-size:24px;
+  margin:8px 0 12px;
+}
+.home-membership h3{
+  background:#fff1bd;
+  color:#765600;
+  padding:13px;
+  border-radius:9px;
+  font-size:18px;
+  margin:12px auto;
+  max-width:550px;
+}
+.home-membership p{
+  color:#eee;
+  line-height:2;
+  font-size:14px;
+  max-width:680px;
+  margin:14px auto 20px;
 }
 
-.logo {
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 1px;
+.hero{
+  background:linear-gradient(135deg,#111,#292929);
+  color:white;
+  border-radius:18px;
+  padding:38px 18px;
+  text-align:center;
+  border:1px solid #444;
+  margin-bottom:25px;
+}
+.hero h1{
+  color:var(--gold);
+  font-size:29px;
+  margin:0 0 14px;
+}
+.hero p{line-height:2;font-size:15px}
+
+.home-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+}
+.info-card{
+  background:white;
+  padding:22px 15px;
+  text-align:center;
+  border-radius:13px;
+  border:1px solid #e6e6e6;
+  box-shadow:0 3px 12px #00008;
+}
+.info-card h3{color:#a87900;margin-top:0}
+.info-card p{
+  line-height:1.9;
+  color:#555;
+  font-size:14px;
+  min-height:75px;
 }
 
-.logo span {
-    color: #d4a017;
+/* المتجر */
+.category-bar{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:5px 2px 14px;
+  scrollbar-width:thin;
+}
+.category-bar button{
+  flex:0 0 auto;
+  background:#222;
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:8px;
+  padding:10px 15px;
+  font-weight:bold;
+}
+.category-bar button.active{
+  background:var(--gold);
+  color:#111;
+}
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:13px;
+}
+.product{
+  background:white;
+  border:1px solid #e5e5e5;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 3px 10px #0000000c;
+  display:flex;
+  flex-direction:column;
+}
+.product img{
+  width:100%;
+  height:145px;
+  object-fit:cover;
+  background:#eee;
+}
+.product-info{
+  padding:11px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.product h3{
+  font-size:14px;
+  line-height:1.7;
+  margin:0 0 8px;
+}
+.price{
+  font-weight:bold;
+  color:#9b7100;
+  font-size:15px;
+  margin-bottom:8px;
+}
+.unit{
+  font-size:12px;
+  color:#777;
+  margin-bottom:10px;
+}
+.product button{
+  margin-top:auto;
+  width:100%;
+  padding:10px 5px;
+}
+.cart{
+  margin-top:25px;
+  background:white;
+  border:2px solid var(--gold);
+  border-radius:14px;
+  padding:16px;
+}
+.cart h2{text-align:center;margin-top:0}
+.cart-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  border-bottom:1px solid #eee;
+  padding:12px 0;
+  font-size:13px;
+}
+.quantity-controls{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.quantity-controls button{
+  border:0;
+  background:#222;
+  color:white;
+  width:28px;
+  height:28px;
+  border-radius:6px;
+}
+.quantity-controls .remove{background:#a22}
+.total{
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  color:#9b7100;
+  padding:15px 0;
+}
+.customer-fields{
+  display:grid;
+  gap:10px;
+  margin-top:15px;
+}
+.customer-fields input{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:14px;
 }
 
-.subtitle {
-    font-size: 13px;
-    margin-top: 5px;
-    color: #ddd;
+/* النماذج */
+.form-card{
+  max-width:650px;
+  margin:auto;
+  background:white;
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 3px 15px #00000010;
+}
+.form-card label{
+  display:block;
+  font-weight:bold;
+  margin:13px 0 7px;
+}
+.form-card input,
+.form-card select,
+.form-card textarea{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:15px;
+  background:white;
+}
+.form-card textarea{min-height:90px;resize:vertical}
+.form-card button{width:100%;margin-top:18px}
+
+/* العضوية المهنية */
+.membership-hero{
+  background:linear-gradient(135deg,#111,#292929);
+  border:2px solid var(--gold);
+  border-radius:17px;
+  padding:30px 18px;
+  text-align:center;
+  color:white;
+  margin-bottom:20px;
+}
+.membership-hero h2{
+  color:var(--gold);
+  font-size:27px;
+  margin:0 0 14px;
+}
+.membership-hero p{
+  line-height:2;
+  color:#eee;
+  font-size:15px;
+}
+.membership-welcome{
+  background:linear-gradient(90deg,#fff1bd,#fff9e9);
+  border:2px solid var(--gold);
+  border-radius:12px;
+  padding:19px 12px;
+  text-align:center;
+  color:#765600;
+  font-size:21px;
+  font-weight:bold;
+  margin:18px 0;
+}
+.membership-welcome small{
+  display:block;
+  font-size:13px;
+  font-weight:normal;
+  margin-top:8px;
+}
+.membership-types{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:18px 0 25px;
+}
+.membership-type{
+  background:#222;
+  color:white;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:15px 7px;
+  text-align:center;
+  font-size:14px;
+  font-weight:bold;
+}
+.membership-type span{
+  display:block;
+  font-size:23px;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.membership-form{
+  border:1px solid #e4d3a2;
+  border-radius:12px;
+  overflow:hidden;
+  background:white;
+}
+.membership-form-title{
+  background:#222;
+  color:white;
+  padding:16px;
+  text-align:center;
+  border-bottom:3px solid var(--gold);
+  font-size:19px;
+  font-weight:bold;
+}
+.membership-note{
+  text-align:center;
+  color:#765600;
+  background:#fff7df;
+  border-radius:9px;
+  padding:13px;
+  line-height:1.9;
+  margin-top:17px;
+  font-size:13px;
 }
 
-
-/* =========================
-   القائمة
-   ========================= */
-
-nav {
-    background: white;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 12px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+/* المعرض */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;
 }
-
-nav button {
-    border: none;
-    background: #f0f0f0;
-    padding: 12px 18px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-size: 15px;
-    font-weight: bold;
+.gallery-item{
+  background:white;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #ddd;
+  text-align:center;
 }
-
-nav button:hover,
-nav button.active {
-    background: #111;
-    color: white;
+.gallery-item img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
 }
+.gallery-item p{padding:10px;margin:0;font-weight:bold}
 
-
-/* =========================
-   الصفحات
-   ========================= */
-
-.page {
-    display: none;
-    max-width: 900px;
-    margin: 30px auto;
-    padding: 25px;
+/* التواصل */
+.contact-card{
+  text-align:center;
+  background:white;
+  padding:25px;
+  border-radius:14px;
+  margin:12px auto;
+  max-width:600px;
+  line-height:2;
 }
-
-.page.active {
-    display: block;
+.small-note{
+  font-size:12px;
+  color:#777;
+  text-align:center;
+  margin-top:12px;
 }
-
-.card {
-    background: white;
-    border-radius: 18px;
-    padding: 30px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+.calc-result{
+  background:#fff8df;
+  border:1px solid var(--gold);
+  border-radius:10px;
+  padding:15px;
+  margin-top:15px;
+  line-height:2;
+  display:none;
 }
-
-h2 {
-    margin-bottom: 15px;
-    font-size: 27px;
+footer{
+  background:#111;
+  color:#ddd;
+  text-align:center;
+  padding:25px 10px;
+  border-top:3px solid var(--gold);
+  line-height:2;
 }
+footer strong{color:var(--gold)}
 
-.description {
-    line-height: 1.9;
-    color: #555;
-    margin-bottom: 25px;
+@media(max-width:600px){
+  .logo{font-size:27px}
+  nav{gap:6px;padding:9px 5px}
+  nav button{padding:10px 11px;font-size:12px}
+  main{padding:13px 9px 35px}
+  .hero{padding:30px 14px}
+  .hero h1{font-size:24px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .product img{height:125px}
+  .product-info{padding:9px}
+  .product h3{font-size:12px}
+  .price{font-size:13px}
+  .home-membership{padding:23px 13px}
+  .home-membership h2{font-size:22px}
+  .home-membership h3{font-size:16px}
+  .membership-hero{padding:25px 13px}
+  .membership-hero h2{font-size:23px}
+  .membership-welcome{font-size:18px}
+  .membership-types{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .membership-type{font-size:12px;padding:13px 5px}
+  .cart-row{flex-wrap:wrap}
 }
-
-
-/* =========================
-   الأزرار
-   ========================= */
-
-.main-button {
-    display: inline-block;
-    width: 100%;
-    border: none;
-    background: #111;
-    color: white;
-    padding: 15px;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.main-button:hover {
-    opacity: 0.85;
-}
-
-.gold-button {
-    background: #d4a017;
-    color: #111;
-}
-
-.home-button {
-    margin-top: 12px;
-}
-
-.home-button.download-home {
-    background: #111;
-    color: white;
-}
-
-.home-button.contest-home {
-    background: #d4a017;
-    color: #111;
-}
-
-
-/* =========================
-   النماذج
-   ========================= */
-
-label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 7px;
-    font-weight: bold;
-}
-
-input,
-select,
-textarea {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 9px;
-    font-size: 16px;
-    background: white;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-
-/* =========================
-   منشور السحب
-   ========================= */
-
-.contest-post {
-    background: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 20px;
-    line-height: 2;
-    white-space: pre-line;
-    margin: 20px 0;
-}
-
-.info-box {
-    background: #fff8df;
-    border-right: 5px solid #d4a017;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 15px 0;
-    line-height: 1.8;
-}
-
-
-/* =========================
-   صندوق الدعوات
-   ========================= */
-
-.invite-box {
-    background: #fafafa;
-    border: 1px solid #e2e2e2;
-    border-radius: 14px;
-    padding: 20px;
-    margin: 20px 0;
-    line-height: 2;
-}
-
-.invite-title {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.invite-highlight {
-    background: #fff8df;
-    border-right: 5px solid #d4a017;
-    padding: 15px;
-    border-radius: 8px;
-    margin: 15px 0;
-    line-height: 1.9;
-}
-
-
-/* =========================
-   تنسيق نص الدعوة
-   ========================= */
-
-.invitation-message-box {
-    background: #fff8e6;
-    border-right: 5px solid #d4a017;
-    border-radius: 12px;
-    padding: 18px;
-    margin: 20px 0;
-    line-height: 2;
-    text-align: right;
-}
-
-.invitation-message-box .invitation-title {
-    font-size: 18px;
-    font-weight: bold;
-    color: #8a6500;
-    margin-bottom: 12px;
-}
-
-.invitation-message-box p {
-    margin-bottom: 10px;
-}
-
-
-/* زر النسخ */
-
-.copy-invite-button {
-    background: #6c757d;
-    color: white;
-}
-
-.copy-invite-button:hover {
-    opacity: 0.85;
-}
-
-.invite-share-hint {
-    text-align: center;
-    color: #777;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-top: 12px;
-}
-
-
-/* =========================
-   التحميل
-   ========================= */
-
-.download-box {
-    display: grid;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.download-button {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    background: #111;
-    color: white;
-    padding: 16px;
-    border-radius: 10px;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.download-button.telegram {
-    background: #229ED9;
-}
-
-.download-button:hover {
-    opacity: 0.85;
-}
-
-
-/* ==================================================
-   حاسبة كميات المواد - DECOR GO
-   ================================================== */
-
-.quantity-intro {
-    background: #fff8df;
-    border-right: 5px solid #d4a017;
-    padding: 15px;
-    border-radius: 10px;
-    line-height: 1.9;
-    margin-bottom: 20px;
-}
-
-.quantity-note {
-    color: #777;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-top: 8px;
-}
-
-.quantity-result {
-    display: none;
-    margin-top: 25px;
-}
-
-.quantity-wall-info {
-    background: #f8f8f8;
-    border: 1px solid #e2e2e2;
-    border-radius: 12px;
-    padding: 15px;
-    line-height: 2;
-    margin-bottom: 15px;
-}
-
-.quantity-option {
-    background: #fafafa;
-    border: 1px solid #ddd;
-    border-radius: 13px;
-    padding: 18px;
-    margin-bottom: 15px;
-}
-
-.quantity-option h3 {
-    color: #8a6500;
-    margin-bottom: 13px;
-    font-size: 19px;
-}
-
-.quantity-material {
-    line-height: 1.9;
-}
-
-.quantity-material-name {
-    font-weight: bold;
-    color: #222;
-    font-size: 16px;
-}
-
-.quantity-number {
-    color: #8a6500;
-    font-weight: bold;
-    font-size: 17px;
-}
-
-.quantity-area {
-    color: #777;
-    font-size: 13px;
-}
-
-.quantity-adhesive {
-    color: #8a6500;
-    font-weight: bold;
-    margin-top: 3px;
-}
-
-.quantity-divider {
-    border: 0;
-    border-top: 1px solid #ddd;
-    margin: 14px 0;
-}
-
-.quantity-warning {
-    background: #fff8df;
-    border-right: 5px solid #d4a017;
-    border-radius: 10px;
-    padding: 15px;
-    line-height: 1.9;
-}
-
-.quantity-creator {
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    color: #8a6500;
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid #ddd;
-}
-
-.quantity-whatsapp {
-    display: block;
-    text-decoration: none;
-    text-align: center;
-    background: #168c3b;
-    color: white;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 16px;
-    font-weight: bold;
-    margin-top: 15px;
-}
-
-
-/* =========================
-   الفوتر
-   ========================= */
-
-footer {
-    text-align: center;
-    background: #111;
-    color: #ddd;
-    padding: 25px;
-    margin-top: 30px;
-    line-height: 1.8;
-}
-
-
-/* =========================
-   الهاتف
-   ========================= */
-
-@media (max-width: 600px) {
-
-    .logo {
-        font-size: 25px;
-    }
-
-    nav {
-        gap: 5px;
-    }
-
-    nav button {
-        padding: 10px 11px;
-        font-size: 13px;
-    }
-
-    .page {
-        margin: 15px auto;
-        padding: 12px;
-    }
-
-    .card {
-        padding: 20px 15px;
-    }
-
-    h2 {
-        font-size: 23px;
-    }
-
-}
-
 </style>
-
 </head>
-
 
 <body>
 
-
-<!-- =========================
-     الهيدر
-     ========================= -->
-
 <header>
-
-    <div class="logo">
-        DECOR <span>GO</span>
-    </div>
-
-    <div class="subtitle">
-        منصة خدمات الإكساء والديكور
-    </div>
-
+  <div class="logo">DECOR <span>GO</span></div>
+  <div class="subtitle">منصة خدمات الإكساء والديكور</div>
+  <div class="slogan">خطط، صمّم، نفّذ، عاين.</div>
 </header>
 
-
-<!-- =========================
-     القائمة
-     ========================= -->
-
-<nav>
-
-    <button onclick="showPage('home', this)">
-        🏠 الرئيسية
-    </button>
-
-    <button onclick="showPage('service', this)">
-        🛠️ اطلب خدمة
-    </button>
-
-    <button onclick="showPage('inspection', this)">
-        📐 معاينة مجانية
-    </button>
-
-    <!-- التبويبة الجديدة -->
-
-    <button onclick="showPage('quantities', this)">
-        📐 احسب كميات المواد
-    </button>
-
-    <button onclick="showPage('contest', this)">
-        🎁 ادخل السحب
-    </button>
-
-    <button onclick="showPage('invite', this)">
-        👥 ادعُ أصدقاءك
-    </button>
-
-    <button onclick="showPage('download', this)">
-        📲 تحميل التطبيق
-    </button>
-
-    <button onclick="showPage('rubble', this)">
-        🚚 ترحيل ردم
-    </button>
-
+<nav id="mainNav">
+  <button class="active" data-page="home">الرئيسية</button>
+  <button data-page="store">المتجر</button>
+  <button data-page="calculator">حاسبة الكميات</button>
+  <button data-page="gallery">معرض الأعمال</button>
+  <button data-page="inspection">معاينة مجانية</button>
+  <button class="membership-tab" data-page="membership">العضوية المهنية</button>
+  <button data-page="contact">تواصل معنا</button>
 </nav>
 
+<main>
 
+<!-- الرئيسية: العضوية أولاً -->
+<section class="page active" id="home">
 
-<!-- ==================================================
-     الرئيسية
-     ================================================== -->
+  <div class="home-membership">
+    <div class="membership-icon">✦</div>
+    <h2>العضوية المهنية</h2>
+    <h3>أهلاً بك عضواً في فريق ديكور غو</h3>
+    <p>
+      هل أنت مهندس أو مقاول أو فني أو حرفي أو مصمم ديكور
+      أو تاجر ومورد مواد؟
+      <br>
+      انضم إلى شبكتنا المهنية وكن جزءاً من فريق يجمع
+      أصحاب الخبرة والاختصاص في عالم الإكساء والديكور.
+    </p>
+    <button class="gold-btn" onclick="showPage('membership')">
+      انضم إلى فريق ديكور غو
+    </button>
+  </div>
 
-<section id="home" class="page active">
+  <!-- صندوق تعريف ديكور غو يأتي بعد العضوية -->
+  <div class="hero">
+    <h1>كل احتياجات مشروعك بمكان واحد</h1>
+    <p>
+      ديكور غو منصة متخصصة بخدمات الإكساء والديكور،
+      تجمع العميل والفني والمهندس والمقاول في مكان واحد.
+      <br>
+      خطط، صمّم، نفّذ، عاين.
+    </p>
+    <button class="gold-btn" onclick="showPage('store')">
+      اكتشف منصة ديكور غو
+    </button>
+  </div>
 
-    <div class="card">
+  <!-- الخدمات تأتي بعد الصندوقين -->
+  <h2 class="section-title">ماذا تقدم ديكور غو؟</h2>
 
-        <h2>
-            أهلاً وسهلاً بك في DECOR GO
-        </h2>
+  <div class="home-grid">
 
-        <p class="description">
-            منصة ديكور غو تساعدك في الوصول إلى خدمات الإكساء والديكور،
-            وطلب الفنيين، والحصول على معاينة مجانية لمشروعك.
-            كل ذلك بطريقة سهلة وسريعة.
-        </p>
-
-        <div class="info-box">
-
-            🔨 خدمات إكساء وديكور<br>
-            👷 فنيين وخدمات أمامك<br>
-            📐 معاينة مجانية<br>
-            💰 حساب تقديري للتكاليف<br>
-            🎁 سحب شهري على جوائز نقدية
-
-        </div>
-
-
-        <button
-            class="main-button gold-button home-button"
-            onclick="showPageById('inspection')"
-        >
-            📐 اطلب معاينة مجانية
-        </button>
-
-
-        <button
-            class="main-button home-button download-home"
-            onclick="showPageById('download')"
-        >
-            📲 تحميل التطبيق
-        </button>
-
-
-        <button
-            class="main-button contest-home"
-            onclick="showPageById('contest')"
-        >
-            🎁 ادخل السحب
-        </button>
-
+    <div class="info-card">
+      <h3>متجر المواد</h3>
+      <p>تصفح مواد الديكور والإكساء، تعرف على الأسعار واجمع احتياجاتك في فاتورة واحدة.</p>
+      <button class="gold-btn" onclick="showPage('store')">دخول المتجر</button>
     </div>
 
-</section>
-
-
-
-<!-- ==================================================
-     طلب خدمة
-     ================================================== -->
-
-<section id="service" class="page">
-
-    <div class="card">
-
-        <h2>🛠️ اطلب خدمة</h2>
-
-        <p class="description">
-            املأ المعلومات التالية وسنتواصل معك عبر واتساب.
-        </p>
-
-
-        <form onsubmit="sendService(event)">
-
-            <label>الاسم</label>
-
-            <input
-                type="text"
-                id="serviceName"
-                required
-            >
-
-
-            <label>نوع الخدمة</label>
-
-            <select
-                id="serviceType"
-                required
-            >
-
-                <option value="">
-                    اختر الخدمة
-                </option>
-
-                <option>إكساء كامل</option>
-                <option>ديكور داخلي</option>
-                <option>دهان</option>
-                <option>جبس بورد</option>
-                <option>بديل رخام</option>
-                <option>بديل خشب</option>
-                <option>ورق جدران</option>
-                <option>أسقف مستعارة</option>
-                <option>أعمال كهرباء</option>
-                <option>أعمال صحية</option>
-                <option>خدمة أخرى</option>
-
-            </select>
-
-
-            <label>العنوان</label>
-
-            <input
-                type="text"
-                id="serviceAddress"
-                required
-            >
-
-
-            <label>رقم الهاتف</label>
-
-            <input
-                type="tel"
-                id="servicePhone"
-                required
-            >
-
-
-            <button
-                class="main-button"
-                type="submit"
-            >
-                📲 إرسال الطلب إلى واتساب
-            </button>
-
-        </form>
-
+    <div class="info-card">
+      <h3>حاسبة الكميات</h3>
+      <p>احسب الكميات التقديرية للمواد قبل البدء بمشروعك.</p>
+      <button class="gold-btn" onclick="showPage('calculator')">افتح الحاسبة</button>
     </div>
 
-</section>
-
-
-
-<!-- ==================================================
-     معاينة مجانية
-     ================================================== -->
-
-<section id="inspection" class="page">
-
-    <div class="card">
-
-        <h2>📐 اطلب معاينة مجانية</h2>
-
-        <p class="description">
-            اطلب معاينة مجانية لمشروعك وسنتواصل معك لتحديد التفاصيل.
-        </p>
-
-
-        <form onsubmit="sendInspection(event)">
-
-            <label>المنطقة</label>
-
-            <select
-                id="inspectionArea"
-                required
-            >
-
-                <option value="">
-                    اختر المنطقة
-                </option>
-
-                <option>دمشق</option>
-                <option>ريف دمشق</option>
-
-            </select>
-
-
-            <label>الاسم</label>
-
-            <input
-                type="text"
-                id="inspectionName"
-                required
-            >
-
-
-            <label>رقم الهاتف</label>
-
-            <input
-                type="tel"
-                id="inspectionPhone"
-                required
-            >
-
-
-            <label>العنوان بالتفصيل</label>
-
-            <textarea
-                id="inspectionAddress"
-                required
-            ></textarea>
-
-
-            <button
-                class="main-button"
-                type="submit"
-            >
-                📲 طلب المعاينة عبر واتساب
-            </button>
-
-        </form>
-
+    <div class="info-card">
+      <h3>معاينة مجانية</h3>
+      <p>اطلب معاينة لمشروعك في دمشق وريف دمشق دون التزام بالتنفيذ.</p>
+      <button class="gold-btn" onclick="showPage('inspection')">اطلب معاينة</button>
     </div>
 
+    <div class="info-card">
+      <h3>معرض الأعمال</h3>
+      <p>اكتشف أفكاراً ونماذج من مواد وحلول الديكور والإكساء.</p>
+      <button class="gold-btn" onclick="showPage('gallery')">تصفح المعرض</button>
+    </div>
+
+    <div class="info-card">
+      <h3>تواصل معنا</h3>
+      <p>نحن جاهزون للإجابة عن استفساراتك ومساعدتك في مشروعك.</p>
+      <button class="gold-btn" onclick="showPage('contact')">تواصل معنا</button>
+    </div>
+
+  </div>
 </section>
 
+<!-- المتجر -->
+<section class="page" id="store">
+  <h2 class="section-title">متجر ديكور غو</h2>
+  <p class="page-intro">اختر المواد التي تحتاجها وأضفها إلى فاتورتك.</p>
+  <div class="category-bar" id="categories"></div>
+  <div class="products" id="products"></div>
+  <div id="cartArea"></div>
+</section>
 
+<!-- الحاسبة -->
+<section class="page" id="calculator">
+  <h2 class="section-title">حاسبة كميات المواد</h2>
+  <p class="page-intro">أدخل أبعاد الجدار للحصول على حساب تقديري.</p>
 
-<!-- ==================================================
-     احسب كميات المواد
-     ================================================== -->
+  <div class="form-card">
+    <label>نوع المادة</label>
+    <select id="calcMaterial">
+      <option value="16">بديل خشب 16 سم</option>
+      <option value="20">بديل خشب 20 سم</option>
+      <option value="30">بديل خشب 30 سم</option>
+      <option value="60">بديل خشب 60 سم</option>
+      <option value="120">بديل رخام 120 سم</option>
+    </select>
 
-<section id="quantities" class="page">
+    <label>طول الجدار بالمتر</label>
+    <input type="number" id="wallLength" min="0" step="0.01" placeholder="مثال: 4">
 
-    <div class="card">
+    <label>ارتفاع الجدار بالمتر</label>
+    <input type="number" id="wallHeight" min="0" step="0.01" placeholder="مثال: 2.8">
 
-        <h2>📐 احسب كميات المواد</h2>
+    <button class="gold-btn" onclick="calculateMaterials()">احسب الكميات</button>
+    <div class="calc-result" id="calcResult"></div>
+    <p class="small-note">الحساب تقديري ويحتاج إلى مراجعة حسب تفاصيل الجدار وطريقة التركيب.</p>
+  </div>
+</section>
 
-        <p class="description">
-            احسب كمية مواد التكسية المطلوبة لحائط واحد
-            بطريقة سهلة وسريعة.
-        </p>
+<!-- معرض الأعمال -->
+<section class="page" id="gallery">
+  <h2 class="section-title">معرض الأعمال</h2>
+  <p class="page-intro">نماذج وأفكار من عالم الإكساء والديكور.</p>
 
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://meccafoam.com/wp-content/uploads/2022/02/888-8.jpeg" alt="بديل الرخام" loading="lazy">
+      <p>بديل الرخام</p>
+    </div>
+    <div class="gallery-item">
+      <img src="https://d3usa7hclic8la.cloudfront.net/Y60DC4O91/conversions/VC1001-L32-size_500_500.webp" alt="بديل الخشب" loading="lazy">
+      <p>بديل الخشب</p>
+    </div>
+    <div class="gallery-item">
+      <img src="https://media.adeo.com/mkp/81b25aaad6954addb48fc7b75fa90e38/media.jpg?width=640" alt="ديكورات الأسقف" loading="lazy">
+      <p>ديكورات الأسقف</p>
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.insulationuk.co.uk/cdn/shop/files/insulation-uk-standard-plasterboard-wallboard-square-edge-2-4m-x-1-2m-x-12-5mm-bm011141-drywall-1172606480.webp?crop=center&height=1200&v=1749563175&width=1200" alt="جبس بورد" loading="lazy">
+      <p>الجبس بورد</p>
+    </div>
+  </div>
+</section>
 
-        <div class="quantity-intro">
+<!-- المعاينة المجانية -->
+<section class="page" id="inspection">
+  <h2 class="section-title">طلب معاينة مجانية</h2>
+  <p class="page-intro">أرسل بياناتك وسيتواصل معك فريق ديكور غو.</p>
 
-            📏 أدخل طول الحائط وارتفاعه،
-            ثم اختر المواد التي تريد استخدامها.
+  <div class="form-card">
+    <form onsubmit="sendInspection(event)">
+      <label>الاسم أو اللقب</label>
+      <input id="inspectionName" required placeholder="اكتب اسمك أو لقبك">
 
-            <br>
+      <label>المحافظة</label>
+      <select id="inspectionCity" required onchange="updateAreas('inspectionCity','inspectionArea')">
+        <option value="">اختر المحافظة</option>
+        <option value="دمشق">دمشق</option>
+        <option value="ريف دمشق">ريف دمشق</option>
+      </select>
 
-            📐 التطبيق يحسب لك الكميات حسب مساحة الحائط،
-            ويحسب اللاصق للمواد التي تم تحديد قاعدة اللاصق لها.
+      <label>المنطقة</label>
+      <select id="inspectionArea" required>
+        <option value="">اختر المنطقة</option>
+      </select>
 
-        </div>
+      <label>ملاحظات إضافية</label>
+      <textarea id="inspectionNotes" placeholder="اكتب تفاصيل طلبك إن وجدت"></textarea>
 
+      <button class="whatsapp-btn" type="submit">إرسال طلب المعاينة عبر واتساب</button>
+    </form>
+  </div>
+</section>
 
-        <!-- نوع الغرفة -->
+<!-- العضوية المهنية -->
+<section class="page" id="membership">
+  <div class="membership-hero">
+    <div class="membership-icon">✦</div>
+    <h2>انضم إلى فريق ديكور غو</h2>
+    <p>
+      منصة تجمع أصحاب الخبرة والاختصاص في عالم الإكساء والديكور.
+      <br>
+      نرحب بالمهندسين والمقاولين والفنيين والحرفيين
+      ومصممي الديكور وتجار وموردي المواد.
+      <br>
+      معاً نبني شبكة مهنية متخصصة لخدمة مشاريعنا وعملائنا
+      في دمشق وريف دمشق.
+    </p>
+  </div>
 
-        <label>
-            نوع الغرفة
-        </label>
+  <div class="membership-welcome">
+    أهلاً بك عضواً في فريق ديكور غو
+    <small>يسعدنا أن تكون جزءاً من مجتمعنا المهني.</small>
+  </div>
 
-        <select id="quantityRoomType">
+  <h3 class="section-title">من نرحب بانضمامه؟</h3>
 
-            <option value="">
-                اختر نوع الغرفة
-            </option>
+  <div class="membership-types">
+    <div class="membership-type"><span>⌂</span>مهندسون</div>
+    <div class="membership-type"><span>▣</span>مقاولون ومتعهدون</div>
+    <div class="membership-type"><span>⚒</span>فنيون وحرفيون</div>
+    <div class="membership-type"><span>✎</span>مصممو ديكور</div>
+    <div class="membership-type"><span>▤</span>تجار وموردو مواد</div>
+    <div class="membership-type"><span>✧</span>عمال ومساعدو فنيين</div>
+  </div>
 
-            <option>غرفة نوم</option>
-            <option>غرفة أطفال</option>
-            <option>غرفة ضيوف</option>
-            <option>صالون</option>
-            <option>غرفة معيشة</option>
-            <option>مدخل</option>
-            <option>ديكور شاشة</option>
-            <option>مكتب</option>
-            <option>محل</option>
-            <option>أخرى</option>
+  <div class="membership-form">
+    <div class="membership-form-title">استمارة طلب العضوية المهنية</div>
 
+    <div class="form-card">
+      <form onsubmit="sendMembership(event)">
+        <label>الاسم الكامل</label>
+        <input id="memberName" required placeholder="اكتب اسمك الكامل">
+
+        <label>رقم الهاتف</label>
+        <input id="memberPhone" type="tel" required placeholder="رقم الهاتف">
+
+        <label>اختر صفتك المهنية</label>
+        <select id="memberJob" required>
+          <option value="">حدد اختصاصك المهني</option>
+          <option>مهندس</option>
+          <option>مقاول / متعهد</option>
+          <option>فني / حرفي</option>
+          <option>مصمم ديكور</option>
+          <option>تاجر / مورد مواد</option>
+          <option>عامل / مساعد فني</option>
         </select>
 
+        <label>المنطقة</label>
+        <input id="memberArea" required placeholder="المحافظة والمنطقة">
 
-        <!-- طول الحائط -->
+        <label>ملاحظات إضافية</label>
+        <textarea id="memberNotes" placeholder="أخبرنا عن خبرتك أو اختصاصك أو أي معلومات إضافية"></textarea>
 
-        <label>
-            طول الحائط بالمتر
-        </label>
-
-        <input
-            type="number"
-            id="quantityWallLength"
-            min="0.01"
-            step="0.01"
-            placeholder="مثال: 3"
-        >
-
-
-        <!-- ارتفاع الحائط -->
-
-        <label>
-            ارتفاع الحائط بالمتر
-        </label>
-
-        <input
-            type="number"
-            id="quantityWallHeight"
-            min="0.01"
-            step="0.01"
-            placeholder="مثال: 2.80"
-        >
-
-
-        <!-- المادة الأولى -->
-
-        <label>
-            المادة الأولى
-        </label>
-
-        <select id="quantityMaterial1">
-
-            <option value="">
-                اختر المادة الأولى
-            </option>
-
-        </select>
-
-
-        <!-- المادة الثانية -->
-
-        <label>
-            المادة الثانية
-            <span style="color:#999;">
-                (اختياري)
-            </span>
-        </label>
-
-        <select id="quantityMaterial2">
-
-            <option value="">
-                بدون مادة ثانية
-            </option>
-
-        </select>
-
-
-        <!-- المادة الثالثة -->
-
-        <label>
-            المادة الثالثة
-            <span style="color:#999;">
-                (اختياري)
-            </span>
-        </label>
-
-        <select id="quantityMaterial3">
-
-            <option value="">
-                بدون مادة ثالثة
-            </option>
-
-        </select>
-
-
-        <div class="quantity-note">
-
-            عند اختيار مادتين:
-            يتم إعطاء خيارات من لوح واحد أو لوحين من المادة الأولى،
-            والباقي من المادة الثانية.
-
-            <br><br>
-
-            عند المساحات الكبيرة يمكن أن يصل عدد ألواح المادة الأولى
-            إلى ثلاثة ألواح.
-
-        </div>
-
-
-        <button
-            class="main-button gold-button"
-            type="button"
-            onclick="calculateQuantities()"
-        >
-            📊 احسب الكميات
+        <button class="whatsapp-btn membership-submit" type="submit">
+          إرسال طلب الانضمام إلى فريق ديكور غو
         </button>
-
-
-        <!-- =========================
-             النتائج
-             ========================= -->
-
-        <div
-            id="quantityResult"
-            class="quantity-result"
-        >
-
-            <h3
-                style="
-                    color:#8a6500;
-                    margin-bottom:15px;
-                    font-size:22px;
-                "
-            >
-                📊 نتيجة الحساب
-            </h3>
-
-
-            <div
-                id="quantityWallInfo"
-                class="quantity-wall-info"
-            ></div>
-
-
-            <div
-                id="quantityResultsContainer"
-            ></div>
-
-
-            <div class="quantity-creator">
-                يحيى آغا / Yahea Agha
-            </div>
-
-
-            <a
-                class="quantity-whatsapp"
-                href="https://wa.me/963998574957"
-                target="_blank"
-            >
-                💬 للتوصية أو التواصل عبر واتساب
-            </a>
-
-        </div>
-
+      </form>
     </div>
+  </div>
 
+  <div class="membership-note">
+    بعد إرسال الطلب، سيتواصل معك فريق ديكور غو لمتابعة تفاصيل العضوية.
+  </div>
 </section>
 
+<!-- التواصل -->
+<section class="page" id="contact">
+  <h2 class="section-title">تواصل معنا</h2>
 
+  <div class="contact-card">
+    <h3>ديكور غو DECOR GO</h3>
+    <p>منصة خدمات الإكساء والديكور</p>
+    <p>دمشق وريف دمشق</p>
 
-<!-- ==================================================
-     السحب
-     ================================================== -->
+    <p><strong>واتساب:</strong> 0998574957</p>
+    <a href="https://wa.me/963998574957" target="_blank" rel="noopener">
+      <button class="whatsapp-btn">تواصل معنا عبر واتساب</button>
+    </a>
 
-<section id="contest" class="page">
-
-    <div class="card">
-
-        <h2>🎁 ادخل السحب</h2>
-
-        <p class="description">
-            اقرأ المنشور، ثم شاركه وسجل معلوماتك للدخول في السحب.
-        </p>
-
-
-        <div
-            id="contestText"
-            class="contest-post"
-        >
-
-🏠 ليش تجيب فني وتخجل منه بمعاينته وتبلش تنفيذ معه، وإنت فقط كنت بدك تعرف شو التكلفة أو شو بيتك بده مواد؟
-
-مع ديكور غو نحنا منجي لعندك ونعمل المعاينة مجاناً، وما في أي التزام عليك بالتنفيذ معنا.
-
-أنت تعرف احتياجات بيتك وتأخذ قرارك براحتك.
-
-🔹 عاين… احسب… وبعدها قرر.
-
-ديكور غو مو تطبيق بيربط الفني بالعميل. نحنا مسؤولين عن العمل من بدايته حتى آخر مرحلة من التشطيب.
-
-وكمان السوق كله صار بين إيديك 📱 تصفح المواد، احسب تكلفتها واعمل فاتورتك بنفسك.
-
-📲 حمل تطبيق ديكور غو مباشرة من الرابط.
-🌐 جرب منصتنا.
-📱 وتابع قناتنا على تيليجرام.
-
-ديكور غو — قبل ما تدفع احسبها صح.
-
-🔗 التحميل المباشر:
-https://apk.e-droid.net/apk/app4030820-alhd2n.apk?v=4
-
-🌐 منصة ديكور غو:
-https://yyalmaz-prog.github.io/Decor-Go/index.html
-
-📲 قناة تيليجرام:
-https://t.me/DecorGoagha
-
-        </div>
-
-
-        <button
-            class="main-button gold-button"
-            onclick="copyContest()"
-        >
-            📋 نسخ منشور السحب
-        </button>
-
-
-        <div class="info-box">
-
-            بعد مشاركة المنشور، اكتب اسمك ورقم هاتفك
-            وأرسل المعلومات عبر واتساب.
-
-        </div>
-
-
-        <form onsubmit="sendContest(event)">
-
-            <label>الاسم</label>
-
-            <input
-                type="text"
-                id="contestName"
-                required
-            >
-
-
-            <label>رقم الهاتف</label>
-
-            <input
-                type="tel"
-                id="contestPhone"
-                required
-            >
-
-
-            <button
-                class="main-button"
-                type="submit"
-            >
-                🎁 إرسال بيانات الدخول للسحب
-            </button>
-
-        </form>
-
-    </div>
-
+    <p><strong>البريد الإلكتروني:</strong> yyalmaz@gmail.com</p>
+    <p><strong>قناتنا على تيليغرام:</strong> ديكور غو Decor Go</p>
+    <a href="https://t.me/DecorGoagha" target="_blank" rel="noopener">
+      <button class="gold-btn">قناة ديكور غو على تيليغرام</button>
+    </a>
+  </div>
 </section>
 
-
-
-<!-- ==================================================
-     دعوات الأصدقاء
-     ================================================== -->
-
-<section id="invite" class="page">
-
-    <div class="card">
-
-        <h2>👥 ادعُ أصدقاءك</h2>
-
-
-        <p class="description">
-
-            شارك ديكور غو مع أصدقائك،
-            وساعدهم على الوصول إلى خدمات الإكساء والديكور
-            والاستفادة من عروضنا وخدماتنا.
-
-        </p>
-
-
-        <div class="invitation-message-box">
-
-            <div class="invitation-title">
-                🎁 رسالة الدعوة
-            </div>
-
-
-            <p>
-                يمكنك إرسال الدعوة مباشرة عبر واتساب،
-                أو نسخها وإرسالها عبر Messenger أو Telegram
-                أو أي تطبيق تواصل آخر.
-            </p>
-
-        </div>
-
-
-        <button
-            class="main-button gold-button"
-            onclick="shareInvite()"
-        >
-            📲 إرسال الدعوة عبر واتساب
-        </button>
-
-
-        <button
-            class="main-button copy-invite-button"
-            onclick="copyInvite()"
-        >
-            📋 نسخ الدعوة
-        </button>
-
-
-        <div class="invite-share-hint">
-
-            بعد نسخ الدعوة، يمكنك لصقها وإرسالها
-            عبر واتساب أو Messenger أو Telegram
-            أو أي تطبيق آخر.
-
-        </div>
-
-
-        <div class="invite-box">
-
-            <div class="invite-title">
-                📝 هل دعاك أحد إلى ديكور غو؟
-            </div>
-
-
-            <p class="description">
-
-                إذا سجلت في ديكور غو عن طريق أحد أصدقائك،
-                اكتب اسمه ورقم هاتفه حتى نستطيع تسجيل الدعوة.
-
-            </p>
-
-
-            <form onsubmit="sendInvite(event)">
-
-                <label>
-                    اسم الشخص الذي دعاك
-                </label>
-
-                <input
-                    type="text"
-                    id="inviterName"
-                    placeholder="اكتب اسم الشخص"
-                    required
-                >
-
-
-                <label>
-                    رقم هاتف الشخص الذي دعاك
-                </label>
-
-                <input
-                    type="tel"
-                    id="inviterPhone"
-                    placeholder="مثال: 099xxxxxxx"
-                    required
-                >
-
-
-                <button
-                    class="main-button"
-                    type="submit"
-                >
-                    📲 إرسال بيانات الدعوة عبر واتساب
-                </button>
-
-            </form>
-
-        </div>
-
-
-        <div class="info-box">
-
-            ℹ️ لا تحتاج إلى تعديل نظام تسجيل الدخول.
-            هذه التبويبة مستقلة، ويتم إرسال معلومات الدعوة عبر واتساب
-            ليتم تنظيمها ومراجعتها بشكل يدوي.
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     تحميل التطبيق
-     ================================================== -->
-
-<section id="download" class="page">
-
-    <div class="card">
-
-        <h2>📲 تحميل تطبيق DECOR GO</h2>
-
-        <p class="description">
-
-            حمّل تطبيق ديكور غو بسهولة من خلال أحد الخيارين التاليين:
-
-        </p>
-
-
-        <div class="download-box">
-
-
-            <a
-                class="download-button"
-                href="https://www.appcreator24.com/app4030820-alhd2n"
-                target="_blank"
-            >
-                📲 تحميل التطبيق مباشرة
-            </a>
-
-
-            <a
-                class="download-button telegram"
-                href="https://t.me/DecorGoagha"
-                target="_blank"
-            >
-                ✈️ تحميل التطبيق عبر تلغرام
-            </a>
-
-
-        </div>
-
-
-        <div class="info-box">
-
-            إذا واجهتك مشكلة في التحميل،
-            تواصل معنا عبر واتساب.
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     ترحيل ردم
-     ================================================== -->
-
-<section id="rubble" class="page">
-
-    <div class="card">
-
-        <h2>🚚 ترحيل ردم</h2>
-
-        <p class="description">
-
-            املأ المعلومات التالية وسنتواصل معك عبر واتساب
-            لتنسيق خدمة ترحيل الردم.
-
-        </p>
-
-
-        <form onsubmit="sendRubble(event)">
-
-            <label>الاسم</label>
-
-            <input
-                type="text"
-                id="rubbleName"
-                required
-            >
-
-
-            <label>العنوان</label>
-
-            <input
-                type="text"
-                id="rubbleAddress"
-                required
-            >
-
-
-            <label>العنوان بالتفصيل</label>
-
-            <textarea
-                id="rubbleDetailedAddress"
-                required
-            ></textarea>
-
-
-            <button
-                class="main-button"
-                type="submit"
-            >
-                📲 إرسال المعلومات إلى واتساب
-            </button>
-
-        </form>
-
-    </div>
-
-</section>
-
-
-
-<!-- ==================================================
-     الفوتر
-     ================================================== -->
+</main>
 
 <footer>
-
-    <strong>DECOR GO</strong>
-
-    <br>
-
-    منصة خدمات الإكساء والديكور
-
-    <br>
-
-    جميع الحقوق محفوظة © 2026
-
+  <strong>DECOR GO - ديكور غو</strong>
+  <br>
+  كل احتياجات مشروعك بمكان واحد
+  <br>
+  © 2026 جميع الحقوق محفوظة
 </footer>
 
-
-
 <script>
-
+const exchangeRate = 150;
 const whatsappNumber = "963998574957";
 
-
-/* =================================================
-   تبديل الصفحات
-   ================================================= */
-
-function showPage(pageId, button) {
-
-    document
-        .querySelectorAll(".page")
-        .forEach(function(page) {
-
-            page.classList.remove("active");
-
-        });
-
-
-    document
-        .getElementById(pageId)
-        .classList.add("active");
-
-
-    document
-        .querySelectorAll("nav button")
-        .forEach(function(btn) {
-
-            btn.classList.remove("active");
-
-        });
-
-
-    if (button) {
-
-        button.classList.add("active");
-
-    }
-
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-/* =================================================
-   فتح صفحة من زر داخل الصفحة
-   ================================================= */
-
-function showPageById(pageId) {
-
-    document
-        .querySelectorAll(".page")
-        .forEach(function(page) {
-
-            page.classList.remove("active");
-
-        });
-
-
-    document
-        .getElementById(pageId)
-        .classList.add("active");
-
-
-    document
-        .querySelectorAll("nav button")
-        .forEach(function(btn) {
-
-            btn.classList.remove("active");
-
-        });
-
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-/* =================================================
-   إرسال طلب خدمة
-   ================================================= */
-
-function sendService(event) {
-
-    event.preventDefault();
-
-    const name =
-        document.getElementById("serviceName").value;
-
-    const service =
-        document.getElementById("serviceType").value;
-
-    const address =
-        document.getElementById("serviceAddress").value;
-
-    const phone =
-        document.getElementById("servicePhone").value;
-
-
-    const message =
-        "🛠️ طلب خدمة جديد - DECOR GO\n\n" +
-
-        "الاسم: " +
-        name +
-        "\n" +
-
-        "نوع الخدمة: " +
-        service +
-        "\n" +
-
-        "العنوان: " +
-        address +
-        "\n" +
-
-        "رقم الهاتف: " +
-        phone;
-
-
-    openWhatsApp(message);
-
-}
-
-
-/* =================================================
-   إرسال طلب معاينة
-   ================================================= */
-
-function sendInspection(event) {
-
-    event.preventDefault();
-
-    const area =
-        document.getElementById("inspectionArea").value;
-
-    const name =
-        document.getElementById("inspectionName").value;
-
-    const phone =
-        document.getElementById("inspectionPhone").value;
-
-    const address =
-        document.getElementById("inspectionAddress").value;
-
-
-    const message =
-        "📐 طلب معاينة مجانية - DECOR GO\n\n" +
-
-        "المنطقة: " +
-        area +
-        "\n" +
-
-        "الاسم: " +
-        name +
-        "\n" +
-
-        "رقم الهاتف: " +
-        phone +
-        "\n" +
-
-        "العنوان بالتفصيل: " +
-        address;
-
-
-    openWhatsApp(message);
-
-}
-
-
-/* =================================================
-   إرسال بيانات السحب
-   ================================================= */
-
-function sendContest(event) {
-
-    event.preventDefault();
-
-    const name =
-        document.getElementById("contestName").value;
-
-    const phone =
-        document.getElementById("contestPhone").value;
-
-
-    const message =
-        "🎁 تسجيل في السحب الشهري - DECOR GO\n\n" +
-
-        "الاسم: " +
-        name +
-        "\n" +
-
-        "رقم الهاتف: " +
-        phone;
-
-
-    openWhatsApp(message);
-
-}
-
-
-/* =================================================
-   نص دعوة الأصدقاء
-   ================================================= */
-
-function getInviteMessage() {
-
-    return `🎁 جوائز نقدية، إكساء منزلك مجانًا وخصومات على خدماتنا قد تكون من نصيبك من خلال دعوة أصدقائك.
-
-🏠 إذا كنت مهتمًا بالديكور والإكساء، حابب عرّفك على «ديكور غو».
-
-✨ مع ديكور غو فيك:
-
-📐 تخطط وتحسب تكلفة مشروعك
-🛍️ تتصفح خدمات ومواد الديكور
-👷 تطلب معاينة مجانية
-📱 وتتابع كل شيء من موبايلك
-
-📲 حمّل تطبيق ديكور غو:
-https://apk.e-droid.net/apk/app4030820-alhd2n.apk?v=4
-
-🌐 منصة ديكور غو:
-https://yyalmaz-prog.github.io/Decor-Go/index.html
-
-📢 تابعنا على تيليجرام:
-https://t.me/DecorGoagha
-
-🎁 وإذا وصلت إلى ديكور غو عن طريقي،
-ادخل إلى تبويبة «ادعُ أصدقاءك»
-واختر:
-
-«نعم، تمت دعوتي عن طريق صديق»
-
-ثم اكتب اسمي ورقم هاتفي،
-لتدخل السحب وتزيد فرصك في الربح.
-
-❤️ أهلاً وسهلاً فيك مع ديكور غو`;
-
-}
-
-
-/* =================================================
-   مشاركة دعوة عبر واتساب
-   ================================================= */
-
-function shareInvite() {
-
-    const message =
-        getInviteMessage();
-
-
-    const url =
-        "https://wa.me/?text=" +
-        encodeURIComponent(message);
-
-
-    window.open(
-        url,
-        "_blank"
-    );
-
-}
-
-
-/* =================================================
-   نسخ الدعوة
-   ================================================= */
-
-function copyInvite() {
-
-    const message =
-        getInviteMessage();
-
-
-    if (
-        navigator.clipboard &&
-        navigator.clipboard.writeText
-    ) {
-
-        navigator.clipboard
-            .writeText(message)
-            .then(function() {
-
-                alert(
-                    "✅ تم نسخ الدعوة بنجاح!\n\nيمكنك الآن لصقها وإرسالها عبر واتساب أو Messenger أو Telegram أو أي تطبيق آخر."
-                );
-
-            })
-            .catch(function() {
-
-                fallbackCopyInvite(message);
-
-            });
-
-    } else {
-
-        fallbackCopyInvite(message);
-
-    }
-
-}
-
-
-function fallbackCopyInvite(message) {
-
-    const textarea =
-        document.createElement("textarea");
-
-
-    textarea.value =
-        message;
-
-
-    textarea.style.position =
-        "fixed";
-
-
-    textarea.style.left =
-        "-9999px";
-
-
-    document.body.appendChild(
-        textarea
-    );
-
-
-    textarea.focus();
-
-    textarea.select();
-
-
-    try {
-
-        document.execCommand("copy");
-
-
-        alert(
-            "✅ تم نسخ الدعوة بنجاح!\n\nيمكنك الآن لصقها وإرسالها عبر واتساب أو Messenger أو Telegram أو أي تطبيق آخر."
-        );
-
-    }
-
-    catch (error) {
-
-        alert(
-            "⚠️ لم يتم النسخ تلقائيًا.\n\nيرجى نسخ الدعوة يدويًا."
-        );
-
-    }
-
-
-    document.body.removeChild(
-        textarea
-    );
-
-}
-
-
-/* =================================================
-   إرسال بيانات الشخص الذي دعاك
-   ================================================= */
-
-function sendInvite(event) {
-
-    event.preventDefault();
-
-
-    const inviterName =
-        document
-            .getElementById("inviterName")
-            .value
-            .trim();
-
-
-    const inviterPhone =
-        document
-            .getElementById("inviterPhone")
-            .value
-            .trim();
-
-
-    if (!inviterName) {
-
-        alert(
-            "يرجى كتابة اسم الشخص الذي دعاك."
-        );
-
-        return;
-
-    }
-
-
-    if (!inviterPhone) {
-
-        alert(
-            "يرجى كتابة رقم هاتف الشخص الذي دعاك."
-        );
-
-        return;
-
-    }
-
-
-    const message =
-        "👥 دعوات الأصدقاء - DECOR GO\n\n" +
-
-        "تمت دعوتي عن طريق صديق.\n\n" +
-
-        "👤 اسم الشخص الذي دعاني:\n" +
-        inviterName +
-        "\n\n" +
-
-        "📱 رقم هاتف الشخص الذي دعاني:\n" +
-        inviterPhone;
-
-
-    openWhatsApp(message);
-
-}
-
-
-/* =================================================
-   إرسال طلب ترحيل ردم
-   ================================================= */
-
-function sendRubble(event) {
-
-    event.preventDefault();
-
-
-    const name =
-        document.getElementById("rubbleName").value;
-
-    const address =
-        document.getElementById("rubbleAddress").value;
-
-    const detailedAddress =
-        document.getElementById("rubbleDetailedAddress").value;
-
-
-    const message =
-        "🚚 طلب ترحيل ردم - DECOR GO\n\n" +
-
-        "الاسم: " +
-        name +
-        "\n" +
-
-        "العنوان: " +
-        address +
-        "\n" +
-
-        "العنوان بالتفصيل: " +
-        detailedAddress;
-
-
-    openWhatsApp(message);
-
-}
-
-
-/* =================================================
-   واتساب
-   ================================================= */
-
-function openWhatsApp(message) {
-
-    const url =
-        "https://wa.me/" +
-        whatsappNumber +
-        "?text=" +
-        encodeURIComponent(message);
-
-
-    window.open(
-        url,
-        "_blank"
-    );
-
-}
-
-
-/* =================================================
-   نسخ منشور السحب
-   ================================================= */
-
-function copyContest() {
-
-    const text =
-        document
-            .getElementById("contestText")
-            .innerText;
-
-
-    if (
-        navigator.clipboard &&
-        navigator.clipboard.writeText
-    ) {
-
-        navigator.clipboard
-            .writeText(text)
-            .then(function() {
-
-                alert(
-                    "✅ تم نسخ منشور السحب بنجاح"
-                );
-
-            })
-            .catch(function() {
-
-                alert(
-                    "❌ لم يتم النسخ. يمكنك تحديد النص ونسخه يدوياً."
-                );
-
-            });
-
-    } else {
-
-        alert(
-            "❌ لم يتم النسخ. يمكنك تحديد النص ونسخه يدوياً."
-        );
-
-    }
-
-}
-
-
-/* =================================================
-   =================================================
-   حاسبة كميات المواد
-   =================================================
-   ================================================= */
-
-
-/* =========================
-   بيانات المواد
-   ========================= */
-
-const quantityMaterials = {
-
-    wood16: {
-        name: "بديل الخشب 16 سم × 290 سم",
-        width: 0.16,
-        height: 2.90,
-        type: "wood16"
-    },
-
-    wood20: {
-        name: "بديل الخشب 20 سم × 290 سم",
-        width: 0.20,
-        height: 2.90,
-        type: "wood20"
-    },
-
-    wood30: {
-        name: "بديل الخشب 30 سم × 290 سم",
-        width: 0.30,
-        height: 2.90,
-        type: "wood30"
-    },
-
-    flexibleWood60: {
-        name: "بديل الخشب 60 سم خشب مرن × 280 سم",
-        width: 0.60,
-        height: 2.80,
-        type: "flexibleWood60"
-    },
-
-    marble120x290: {
-        name: "بديل رخام 120 × 290 سم",
-        width: 1.20,
-        height: 2.90,
-        type: "panel2adhesive"
-    },
-
-    marble120x280: {
-        name: "بديل رخام 120 × 280 سم",
-        width: 1.20,
-        height: 2.80,
-        type: "panel2adhesive"
-    },
-
-    marbleRoll120x290: {
-        name: "رول بديل رخام 120 × 290 سم",
-        width: 1.20,
-        height: 2.90,
-        type: "roll"
-    },
-
-    stoneRoll120x290: {
-        name: "رول بديل حجر 120 × 290 سم",
-        width: 1.20,
-        height: 2.90,
-        type: "roll"
-    },
-
-    travertino130x290: {
-        name: "لوح ترافلتينو 130 × 290 سم",
-        width: 1.30,
-        height: 2.90,
-        type: "panel2adhesive"
-    },
-
-    stone60x120: {
-        name: "بديل الحجر 60 × 120 سم",
-        width: 0.60,
-        height: 1.20,
-        type: "stone"
-    }
-
+const photos = {
+  wood:"https://d3usa7hclic8la.cloudfront.net/Y60DC4O91/conversions/VC1001-L32-size_500_500.webp",
+  marble:"https://meccafoam.com/wp-content/uploads/2022/02/888-8.jpeg",
+  roll:"https://image.made-in-china.com/229f0j00RtWUGdlEmiqQ/pvcwallpanel2-mp4.webp",
+  adhesive:"https://webshopdhz.kerkstoel-bouwmaterialen.be/domain/Bevestigung3.jpg",
+  accessories:"https://www.stavago.cz/user/categories/orig/a34.png",
+  ceiling:"https://media.adeo.com/mkp/81b25aaad6954addb48fc7b75fa90e38/media.jpg?width=640",
+  gypsum:"https://www.insulationuk.co.uk/cdn/shop/files/insulation-uk-standard-plasterboard-wallboard-square-edge-2-4m-x-1-2m-x-12-5mm-bm011141-drywall-1172606480.webp?crop=center&height=1200&v=1749563175&width=1200"
 };
 
+const materials = [
+  {name:"بديل الخشب 16سم مضلع",price:5,unit:"قطعة",category:"wood"},
+  {name:"بديل الخشب 16سم مضلع نوعية جيدة",price:5.5,unit:"قطعة",category:"wood"},
+  {name:"بديل الخشب 16سم الصم",price:4.5,unit:"قطعة",category:"wood"},
+  {name:"بديل الخشب 30سم",price:6.25,unit:"قطعة",category:"wood"},
+  {name:"بديل الخشب 20سم السعودي",price:7,unit:"قطعة",category:"wood"},
+  {name:"زوايا بديل الخشب نفس اللون",price:3,unit:"قطعة",category:"accessories"},
+  {name:"بديل الرخام نقشة عادية",price:16,unit:"قطعة",category:"marble"},
+  {name:"بديل الرخام المذهب",price:19,unit:"قطعة",category:"marble"},
+  {name:"بديل الرخام نقشة عادية بسماكة",price:19,unit:"قطعة",category:"marble"},
+  {name:"بديل الرخام المذهب بسماكة",price:22,unit:"قطعة",category:"marble"},
+  {name:"رول بديل الرخام",price:10,unit:"قطعة",category:"roll"},
+  {name:"لاصق سندويش",price:4.5,unit:"قطعة",category:"adhesive"},
+  {name:"لاصق ذهبي دبل فيس عرض 2سم",price:3.5,unit:"قطعة",category:"adhesive"},
+  {name:"اكسسوارات يو + ال + اتش",price:3,unit:"قطعة",category:"accessories"},
+  {name:"بديل الشيبورد",price:23,unit:"قطعة",category:"wood"},
+  {name:"فلين بحرات 70 سم",price:4,unit:"قطعة",category:"ceiling"},
+  {name:"فلين بحرات 50 سم",price:3,unit:"قطعة",category:"ceiling"},
+  {name:"كورنيش",price:3,unit:"قطعة",category:"ceiling"},
+  {name:"فلين اسقف",price:3,unit:"م²",category:"ceiling"},
+  {name:"شرائح سقف 6م",price:5.5,unit:"م²",category:"ceiling"},
+  {name:"بلاط سقف بلاستيك 60×60",price:4,unit:"م²",category:"ceiling"},
+  {name:"لوح جبس بورد",price:4.5,unit:"لوح",category:"gypsum"},
+  {name:"زاوية حديد",price:0.60,unit:"قطعة",category:"gypsum"},
+  {name:"شنل",price:0.9,unit:"قطعة",category:"gypsum"},
+  {name:"اوميغا",price:1.2,unit:"قطعة",category:"gypsum"},
+  {name:"براغي اسود",price:3.5,unit:"علبة",category:"gypsum"},
+  {name:"براغي باطون",price:4,unit:"علبة",category:"gypsum"},
+  {name:"براغي ريشة طبة",price:3.75,unit:"علبة",category:"gypsum"}
+];
 
-/* =========================
-   تعبئة قوائم المواد
-   ========================= */
+const categoryList = [
+  {id:"all",name:"كل المواد"},
+  {id:"wood",name:"بديل الخشب"},
+  {id:"marble",name:"بديل الرخام"},
+  {id:"roll",name:"الرولات"},
+  {id:"adhesive",name:"اللواصق"},
+  {id:"accessories",name:"الإكسسوارات"},
+  {id:"ceiling",name:"الأسقف"},
+  {id:"gypsum",name:"الجبس بورد"}
+];
 
-function loadQuantityMaterials() {
+let selectedCategory = "all";
+let cart = [];
 
-    const selects = [
-        document.getElementById("quantityMaterial1"),
-        document.getElementById("quantityMaterial2"),
-        document.getElementById("quantityMaterial3")
-    ];
+function showPage(pageId){
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
 
+  const target = document.getElementById(pageId);
+  if(target) target.classList.add("active");
 
-    selects.forEach(function(select) {
+  document.querySelectorAll("#mainNav button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.page===pageId);
+  });
 
-        Object.keys(quantityMaterials)
-            .forEach(function(key) {
-
-                const option =
-                    document.createElement("option");
-
-                option.value = key;
-
-                option.textContent =
-                    quantityMaterials[key].name;
-
-                select.appendChild(option);
-
-            });
-
-    });
-
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
+document.querySelectorAll("#mainNav button").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showPage(button.dataset.page);
+  });
+});
 
-/* =========================
-   حساب اللاصق
-   ========================= */
-
-function getQuantityAdhesive(
-    material,
-    quantity
-) {
-
-    if (quantity <= 0) {
-        return "";
-    }
-
-
-    /*
-       بديل الخشب 16:
-       كل 3 قطع = لاصق واحد
-    */
-
-    if (material.type === "wood16") {
-
-        return Math.ceil(quantity / 3)
-            + " لاصق سندويش كبير";
-
-    }
-
-
-    /*
-       بديل الخشب 30:
-       كل قطعتين = لاصق واحد
-    */
-
-    if (material.type === "wood30") {
-
-        return Math.ceil(quantity / 2)
-            + " لاصق سندويش كبير";
-
-    }
-
-
-    /*
-       بديل الرخام والترافلتينو:
-       كل لوح = 2 لاصق
-    */
-
-    if (material.type === "panel2adhesive") {
-
-        return (quantity * 2)
-            + " لاصق سندويش كبير";
-
-    }
-
-
-    return "";
-
+function formatMoney(value){
+  const converted = value * exchangeRate;
+  return converted.toLocaleString("en-US",{maximumFractionDigits:0}) + " ل.س";
 }
 
+function getPhoto(category){
+  return photos[category] || photos.wood;
+}
 
-/* =========================
-   عرض مادة
-   ========================= */
+function renderCategories(){
+  const container = document.getElementById("categories");
+  container.innerHTML = "";
 
-function quantityMaterialHTML(
-    material,
-    quantity
-) {
+  categoryList.forEach(category=>{
+    const button = document.createElement("button");
+    button.textContent = category.name;
+    button.className = selectedCategory===category.id ? "active" : "";
 
-    if (quantity <= 0) {
-        return "";
-    }
+    button.onclick = ()=>{
+      selectedCategory = category.id;
+      renderCategories();
+      renderProducts();
+    };
 
+    container.appendChild(button);
+  });
+}
 
-    const materialArea =
-        material.width *
-        material.height;
+function renderProducts(){
+  const container = document.getElementById("products");
+  container.innerHTML = "";
 
+  const filtered = materials
+    .map((item,index)=>({...item,index}))
+    .filter(item=>selectedCategory==="all" || item.category===selectedCategory);
 
-    const coveredArea =
-        quantity *
-        materialArea;
+  filtered.forEach(item=>{
+    const card = document.createElement("article");
+    card.className = "product";
 
+    const image = document.createElement("img");
+    image.src = getPhoto(item.category);
+    image.alt = item.name;
+    image.loading = "lazy";
 
-    let html = `
+    const info = document.createElement("div");
+    info.className = "product-info";
 
-        <div class="quantity-material">
+    const title = document.createElement("h3");
+    title.textContent = item.name;
 
-            <div class="quantity-material-name">
-                ${material.name}
-            </div>
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = formatMoney(item.price);
 
-            <div>
-                الكمية:
-                <span class="quantity-number">
-                    ${quantity}
-                </span>
-            </div>
+    const unit = document.createElement("div");
+    unit.className = "unit";
+    unit.textContent = "الوحدة: " + item.unit;
 
-            <div class="quantity-area">
-                المساحة المغطاة تقريباً:
-                ${coveredArea.toFixed(2)} م²
-            </div>
+    const addButton = document.createElement("button");
+    addButton.className = "gold-btn";
+    addButton.textContent = "أضف إلى الفاتورة";
+    addButton.onclick = ()=>addToCart(item.index);
 
-    `;
+    info.append(title,price,unit,addButton);
+    card.append(image,info);
+    container.appendChild(card);
+  });
+}
 
+function addToCart(index){
+  const found = cart.find(item=>item.index===index);
+  if(found){
+    found.quantity++;
+  }else{
+    cart.push({index,quantity:1});
+  }
+  renderCart();
+}
 
-    const adhesive =
-        getQuantityAdhesive(
-            material,
-            quantity
-        );
+function changeQuantity(index,amount){
+  const item = cart.find(row=>row.index===index);
+  if(!item) return;
 
+  item.quantity += amount;
+  if(item.quantity<=0){
+    cart = cart.filter(row=>row.index!==index);
+  }
+  renderCart();
+}
 
-    if (adhesive) {
+function removeFromCart(index){
+  cart = cart.filter(item=>item.index!==index);
+  renderCart();
+}
 
-        html += `
+function renderCart(){
+  const area = document.getElementById("cartArea");
 
-            <div class="quantity-adhesive">
-                🧴 ${adhesive}
-            </div>
+  if(cart.length===0){
+    area.innerHTML="";
+    return;
+  }
 
-        `;
+  let total=0;
 
-    }
+  const rows = cart.map(item=>{
+    const material = materials[item.index];
+    const subtotal = material.price * item.quantity * exchangeRate;
+    total += subtotal;
 
-
-    html += `
+    return `
+      <div class="cart-row">
+        <div>
+          <strong>${material.name}</strong>
+          <br>
+          <span>${formatMoney(material.price)} × ${item.quantity}</span>
         </div>
-    `;
-
-
-    return html;
-
-}
-
-
-/* =========================
-   حساب مادة واحدة
-   ========================= */
-
-function calculateSingleQuantity(
-    wallArea,
-    material
-) {
-
-    const materialArea =
-        material.width *
-        material.height;
-
-
-    return Math.ceil(
-        wallArea / materialArea
-    );
-
-}
-
-
-/* =========================
-   حساب الكمية المتبقية
-   ========================= */
-
-function calculateRemainingQuantity(
-    remainingArea,
-    material
-) {
-
-    if (remainingArea <= 0) {
-        return 0;
-    }
-
-
-    const materialArea =
-        material.width *
-        material.height;
-
-
-    return Math.ceil(
-        remainingArea / materialArea
-    );
-
-}
-
-
-/* =================================================
-   خيار مادتين
-   ================================================= */
-
-function createTwoMaterialOption(
-    wallArea,
-    material1,
-    material2,
-    panelCount,
-    optionNumber
-) {
-
-    const material1Area =
-        material1.width *
-        material1.height;
-
-
-    const usedArea =
-        panelCount *
-        material1Area;
-
-
-    /*
-       إذا الألواح غطت الحائط كله،
-       لا نعرض هذا الخيار.
-
-       وهذا مهم جداً حسب الاتفاق:
-       إذا لوحان غطوا كامل الحائط،
-       يبقى خيار لوح واحد + المادة الثانية.
-    */
-
-    if (usedArea >= wallArea) {
-        return "";
-    }
-
-
-    const remainingArea =
-        wallArea - usedArea;
-
-
-    const material2Quantity =
-        calculateRemainingQuantity(
-            remainingArea,
-            material2
-        );
-
-
-    let html = `
-
-        <div class="quantity-option">
-
-            <h3>
-                الخيار ${optionNumber}
-            </h3>
-
-            ${quantityMaterialHTML(
-                material1,
-                panelCount
-            )}
-
-            <hr class="quantity-divider">
-
-            ${quantityMaterialHTML(
-                material2,
-                material2Quantity
-            )}
-
+        <div class="quantity-controls">
+          <button onclick="changeQuantity(${item.index},1)">+</button>
+          <strong>${item.quantity}</strong>
+          <button onclick="changeQuantity(${item.index},-1)">−</button>
+          <button class="remove" onclick="removeFromCart(${item.index})">×</button>
         </div>
-
+        <strong>${subtotal.toLocaleString("en-US")} ل.س</strong>
+      </div>
     `;
+  }).join("");
 
+  area.innerHTML = `
+    <div class="cart">
+      <h2>فاتورة مشتريات ديكور غو</h2>
+      ${rows}
+      <div class="total">الإجمالي: ${total.toLocaleString("en-US")} ل.س</div>
 
-    return html;
+      <div class="customer-fields">
+        <input id="customerName" placeholder="اسم العميل" required>
+        <input id="customerPhone" type="tel" placeholder="رقم هاتف العميل" required>
+      </div>
 
+      <button class="whatsapp-btn" style="width:100%;margin-top:15px" onclick="sendInvoice()">
+        إرسال الفاتورة عبر واتساب
+      </button>
+    </div>
+  `;
 }
 
+function sendInvoice(){
+  if(cart.length===0){
+    alert("الفاتورة فارغة.");
+    return;
+  }
 
-/* =================================================
-   خيار 3 مواد
-   ================================================= */
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("customerPhone").value.trim();
 
-function createThreeMaterialOption(
-    wallArea,
-    material1,
-    material2,
-    material3,
-    panelCount,
-    optionNumber
-) {
+  if(!name || !phone){
+    alert("يرجى إدخال اسم العميل ورقم الهاتف.");
+    return;
+  }
 
-    const material1Area =
-        material1.width *
-        material1.height;
+  let total=0;
+  let message="*فاتورة مشتريات - ديكور غو*%0A";
+  message+="------------------------%0A";
+  message+="اسم العميل: "+encodeURIComponent(name)+"%0A";
+  message+="رقم الهاتف: "+encodeURIComponent(phone)+"%0A";
+  message+="------------------------%0A";
 
+  cart.forEach(item=>{
+    const material=materials[item.index];
+    const subtotal=material.price*item.quantity*exchangeRate;
+    total+=subtotal;
 
-    const firstArea =
-        panelCount *
-        material1Area;
+    message+=encodeURIComponent(material.name);
+    message+=" × "+item.quantity;
+    message+=" = "+encodeURIComponent(subtotal.toLocaleString("en-US")+" ل.س");
+    message+="%0A";
+  });
 
+  message+="------------------------%0A";
+  message+="الإجمالي: "+encodeURIComponent(total.toLocaleString("en-US")+" ل.س");
 
-    /*
-       لا نعرض الخيار إذا الألواح
-       تغطي الحائط كاملاً.
-    */
-
-    if (firstArea >= wallArea) {
-        return "";
-    }
-
-
-    let remainingArea =
-        wallArea - firstArea;
-
-
-    let html = `
-
-        <div class="quantity-option">
-
-            <h3>
-                الخيار ${optionNumber}
-            </h3>
-
-            ${quantityMaterialHTML(
-                material1,
-                panelCount
-            )}
-
-    `;
-
-
-    /*
-       في حالة 3 مواد:
-       نستخدم قطعة واحدة من المادة الثانية
-       إذا بقيت مساحة كافية،
-       ثم المادة الثالثة تكمل الباقي.
-
-       الهدف أن يبقى عدد الألواح الديكورية
-       محدوداً ومنطقياً.
-    */
-
-    const material2Area =
-        material2.width *
-        material2.height;
-
-
-    if (remainingArea > material2Area) {
-
-        html += `
-
-            <hr class="quantity-divider">
-
-            ${quantityMaterialHTML(
-                material2,
-                1
-            )}
-
-        `;
-
-
-        remainingArea -= material2Area;
-
-
-        const material3Quantity =
-            calculateRemainingQuantity(
-                remainingArea,
-                material3
-            );
-
-
-        if (material3Quantity > 0) {
-
-            html += `
-
-                <hr class="quantity-divider">
-
-                ${quantityMaterialHTML(
-                    material3,
-                    material3Quantity
-                )}
-
-            `;
-
-        }
-
-    } else {
-
-        const material3Quantity =
-            calculateRemainingQuantity(
-                remainingArea,
-                material3
-            );
-
-
-        html += `
-
-            <hr class="quantity-divider">
-
-            ${quantityMaterialHTML(
-                material3,
-                material3Quantity
-            )}
-
-        `;
-
-    }
-
-
-    html += `
-        </div>
-    `;
-
-
-    return html;
-
+  window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
 }
 
-
-/* =================================================
-   الحساب الرئيسي
-   ================================================= */
-
-function calculateQuantities() {
-
-    const roomType =
-        document
-            .getElementById("quantityRoomType")
-            .value;
-
-
-    const wallLength =
-        parseFloat(
-            document
-                .getElementById("quantityWallLength")
-                .value
-        );
-
-
-    const wallHeight =
-        parseFloat(
-            document
-                .getElementById("quantityWallHeight")
-                .value
-        );
-
-
-    const material1Key =
-        document
-            .getElementById("quantityMaterial1")
-            .value;
-
-
-    const material2Key =
-        document
-            .getElementById("quantityMaterial2")
-            .value;
-
-
-    const material3Key =
-        document
-            .getElementById("quantityMaterial3")
-            .value;
-
-
-    /* =========================
-       التحقق
-       ========================= */
-
-    if (!roomType) {
-
-        alert(
-            "يرجى اختيار نوع الغرفة."
-        );
-
-        return;
-
-    }
-
-
-    if (!wallLength || wallLength <= 0) {
-
-        alert(
-            "يرجى إدخال طول الحائط بشكل صحيح."
-        );
-
-        return;
-
-    }
-
-
-    if (!wallHeight || wallHeight <= 0) {
-
-        alert(
-            "يرجى إدخال ارتفاع الحائط بشكل صحيح."
-        );
-
-        return;
-
-    }
-
-
-    if (!material1Key) {
-
-        alert(
-            "يرجى اختيار المادة الأولى."
-        );
-
-        return;
-
-    }
-
-
-    /*
-       منع تكرار المادة
-    */
-
-    const selectedKeys = [
-        material1Key,
-        material2Key,
-        material3Key
-    ].filter(Boolean);
-
-
-    const uniqueKeys =
-        [...new Set(selectedKeys)];
-
-
-    if (
-        uniqueKeys.length !==
-        selectedKeys.length
-    ) {
-
-        alert(
-            "يرجى اختيار مواد مختلفة."
-        );
-
-        return;
-
-    }
-
-
-    /* =========================
-       مساحة الحائط
-       ========================= */
-
-    const wallArea =
-        wallLength *
-        wallHeight;
-
-
-    const selectedMaterials =
-        uniqueKeys.map(function(key) {
-
-            return quantityMaterials[key];
-
-        });
-
-
-    /* =========================
-       معلومات الحائط
-       ========================= */
-
-    document
-        .getElementById("quantityWallInfo")
-        .innerHTML = `
-
-            <strong>
-                نوع الغرفة:
-            </strong>
-            ${roomType}
-
-            <br>
-
-            <strong>
-                طول الحائط:
-            </strong>
-            ${wallLength.toFixed(2)} م
-
-            <br>
-
-            <strong>
-                ارتفاع الحائط:
-            </strong>
-            ${wallHeight.toFixed(2)} م
-
-            <br>
-
-            <strong>
-                مساحة الحائط:
-            </strong>
-            ${wallArea.toFixed(2)} م²
-
-        `;
-
-
-    let resultsHTML = "";
-
-
-    /* =================================================
-       مادة واحدة
-       ================================================= */
-
-    if (selectedMaterials.length === 1) {
-
-        const material =
-            selectedMaterials[0];
-
-
-        const quantity =
-            calculateSingleQuantity(
-                wallArea,
-                material
-            );
-
-
-        resultsHTML = `
-
-            <div class="quantity-option">
-
-                <h3>
-                    📦 الكمية المطلوبة
-                </h3>
-
-                ${quantityMaterialHTML(
-                    material,
-                    quantity
-                )}
-
-            </div>
-
-        `;
-
-    }
-
-
-    /* =================================================
-       مادتان
-       ================================================= */
-
-    else if (selectedMaterials.length === 2) {
-
-        const material1 =
-            selectedMaterials[0];
-
-        const material2 =
-            selectedMaterials[1];
-
-
-        /*
-           خيار لوح واحد
-        */
-
-        resultsHTML +=
-            createTwoMaterialOption(
-                wallArea,
-                material1,
-                material2,
-                1,
-                1
-            );
-
-
-        /*
-           خيار لوحين
-        */
-
-        resultsHTML +=
-            createTwoMaterialOption(
-                wallArea,
-                material1,
-                material2,
-                2,
-                2
-            );
-
-
-        if (!resultsHTML) {
-
-            resultsHTML = `
-
-                <div class="quantity-warning">
-
-                    مساحة الحائط لا تسمح بتوزيع المواد
-                    وفق الخيارات المحددة.
-
-                </div>
-
-            `;
-
-        }
-
-    }
-
-
-    /* =================================================
-       3 مواد
-       ================================================= */
-
-    else if (selectedMaterials.length === 3) {
-
-        const material1 =
-            selectedMaterials[0];
-
-        const material2 =
-            selectedMaterials[1];
-
-        const material3 =
-            selectedMaterials[2];
-
-
-        /*
-           خيار لوح واحد
-        */
-
-        resultsHTML +=
-            createThreeMaterialOption(
-                wallArea,
-                material1,
-                material2,
-                material3,
-                1,
-                1
-            );
-
-
-        /*
-           خيار لوحين
-        */
-
-        resultsHTML +=
-            createThreeMaterialOption(
-                wallArea,
-                material1,
-                material2,
-                material3,
-                2,
-                2
-            );
-
-
-        /*
-           خيار 3 ألواح للمساحات الكبيرة
-        */
-
-        resultsHTML +=
-            createThreeMaterialOption(
-                wallArea,
-                material1,
-                material2,
-                material3,
-                3,
-                3
-            );
-
-
-        if (!resultsHTML) {
-
-            resultsHTML = `
-
-                <div class="quantity-warning">
-
-                    مساحة الحائط لا تسمح باستخدام
-                    الألواح المختارة بهذه الطريقة.
-
-                </div>
-
-            `;
-
-        }
-
-    }
-
-
-    /* =========================
-       عرض النتائج
-       ========================= */
-
-    document
-        .getElementById("quantityResultsContainer")
-        .innerHTML =
-        resultsHTML;
-
-
-    document
-        .getElementById("quantityResult")
-        .style.display =
-        "block";
-
-
-    document
-        .getElementById("quantityResult")
-        .scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
+function sendInspection(event){
+  event.preventDefault();
+
+  const name=document.getElementById("inspectionName").value.trim();
+  const city=document.getElementById("inspectionCity").value;
+  const area=document.getElementById("inspectionArea").value;
+  const notes=document.getElementById("inspectionNotes").value.trim();
+
+  if(!name || !city || !area){
+    alert("يرجى تعبئة الحقول المطلوبة.");
+    return;
+  }
+
+  let message="*طلب معاينة مجانية - ديكور غو*%0A";
+  message+="الاسم أو اللقب: "+encodeURIComponent(name)+"%0A";
+  message+="المحافظة: "+encodeURIComponent(city)+"%0A";
+  message+="المنطقة: "+encodeURIComponent(area)+"%0A";
+  message+="الملاحظات: "+encodeURIComponent(notes || "لا يوجد");
+
+  window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
 }
 
+function sendMembership(event){
+  event.preventDefault();
 
-/* =================================================
-   تشغيل حاسبة المواد
-   ================================================= */
+  const name=document.getElementById("memberName").value.trim();
+  const phone=document.getElementById("memberPhone").value.trim();
+  const job=document.getElementById("memberJob").value;
+  const area=document.getElementById("memberArea").value.trim();
+  const notes=document.getElementById("memberNotes").value.trim();
 
-loadQuantityMaterials();
+  if(!name || !phone || !job || !area){
+    alert("يرجى تعبئة جميع الحقول المطلوبة.");
+    return;
+  }
 
+  let message="*طلب انضمام إلى فريق ديكور غو*%0A";
+  message+="الاسم الكامل: "+encodeURIComponent(name)+"%0A";
+  message+="رقم الهاتف: "+encodeURIComponent(phone)+"%0A";
+  message+="الصفة المهنية: "+encodeURIComponent(job)+"%0A";
+  message+="المنطقة: "+encodeURIComponent(area)+"%0A";
+  message+="ملاحظات إضافية: "+encodeURIComponent(notes || "لا يوجد");
+
+  window.open("https://wa.me/"+whatsappNumber+"?text="+message,"_blank");
+}
+
+const areas = {
+  "دمشق":[
+    "المزة","ركن الدين","أبو رمانة","المالكي","الميدان",
+    "القصاع","باب توما","القصور","البرامكة","كفرسوسة",
+    "المهاجرين","مشروع دمر","العدوي","القنوات","الشعلان",
+    "الحميدية","الزاهرة","التضامن","جوبر","القابون"
+  ],
+  "ريف دمشق":[
+    "جرمانا","صحنايا","أشرفية صحنايا","داريا","معضمية الشام",
+    "قدسيا","ضاحية قدسيا","الهامة","قدسيا البلد","التل",
+    "حرستا","دوما","عربين","زملكا","سقبا","حمورية",
+    "جديدة عرطوز","قطنا","الكسوة","النبك","يبرود"
+  ]
+};
+
+function updateAreas(cityId,areaId){
+  const city=document.getElementById(cityId).value;
+  const areaSelect=document.getElementById(areaId);
+
+  areaSelect.innerHTML='<option value="">اختر المنطقة</option>';
+
+  (areas[city] || []).forEach(area=>{
+    const option=document.createElement("option");
+    option.value=area;
+    option.textContent=area;
+    areaSelect.appendChild(option);
+  });
+}
+
+function calculateMaterials(){
+  const width=Number(document.getElementById("wallLength").value);
+  const height=Number(document.getElementById("wallHeight").value);
+  const materialWidth=Number(document.getElementById("calcMaterial").value);
+  const result=document.getElementById("calcResult");
+
+  if(!width || !height || width<=0 || height<=0){
+    alert("يرجى إدخال طول وارتفاع صحيحين.");
+    return;
+  }
+
+  const wallArea=width*height;
+  const pieceWidth=materialWidth/100;
+  const pieces=Math.ceil(width/pieceWidth);
+
+  result.style.display="block";
+  result.innerHTML=
+    "<strong>نتيجة الحساب التقديري</strong><br>"+
+    "مساحة الجدار: "+wallArea.toFixed(2)+" م²<br>"+
+    "عرض المادة: "+materialWidth+" سم<br>"+
+    "عدد القطع التقريبي: "+pieces+" قطعة";
+}
+
+renderCategories();
+renderProducts();
+renderCart();
 </script>
 
 </body>
